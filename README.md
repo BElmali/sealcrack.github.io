@@ -1,2 +1,0 @@
-# sealcrack.github.io
-sealcrack
