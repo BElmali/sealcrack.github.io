@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#17100b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Seal Crack Atelier</title>
+    <script type="module" crossorigin src="./assets/index-C1hMJXvS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Du57rS8V.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage"></canvas>
+
+      <div id="hud">
+        <div id="hudLeft">
+          <span class="lbl">Açılan Mühür</span><b id="cnt">00</b>
+          <span class="sep">·</span>
+          <span class="lbl">Güvenli Eller Süresi</span><b id="safe">00:00</b>
+          <span id="combo" aria-hidden="true"><i></i><i></i><i></i><em id="mult">×1.5</em></span>
+        </div>
+        <div id="hudRight">
+          <button id="btnNight" class="icon-btn" title="Sessiz gece modu (N)" aria-label="Sessiz gece modu">
+            <svg viewBox="0 0 24 24"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.2 7 7 0 0 1-5-13.2z"/></svg>
+          </button>
+          <button id="btnSound" class="icon-btn" title="Ses (M)" aria-label="Ses">
+            <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="slash" d="M5 5l14 14"/></svg>
+          </button>
+          <button id="btnHaptic" class="icon-btn" title="Yalnız haptik mod (H)" aria-label="Yalnız haptik mod">
+            <svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path class="wave" d="M10 8v8M12 6.5v11M14 9v6"/></svg>
+          </button>
+          <button id="btnSummary" class="icon-btn" title="Özet" aria-label="Özet">
+            <svg viewBox="0 0 24 24"><path d="M12 3.5l2.2 5.2 5.6.5-4.2 3.7 1.3 5.5L12 15.5l-4.9 2.9 1.3-5.5-4.2-3.7 5.6-.5z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <svg id="ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="r-track" cx="50" cy="50" r="47" />
+        <circle id="ringAlign" class="r-align" cx="50" cy="50" r="47" transform="rotate(-90 50 50)" />
+        <circle class="r-track" cx="50" cy="50" r="39" />
+        <circle id="ringProg" class="r-prog" cx="50" cy="50" r="39" transform="rotate(-90 50 50)" />
+        <path class="r-mark" d="M50 0.5 L55 7.5 L45 7.5 Z" />
+      </svg>
+
+      <div id="cues" aria-hidden="true">
+        <div id="cueLeft" class="cue">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="17" class="line" />
+            <path class="line strong" d="M32 9a23 23 0 0 1 19 10M51 13v7h-7" />
+            <path class="line strong" d="M32 55a23 23 0 0 1-19-10M13 51v-7h7" />
+            <circle cx="32" cy="32" r="6" class="dot" />
+          </svg>
+          <div class="keys"><kbd>A</kbd><kbd>D</kbd><kbd class="wide">Shift</kbd></div>
+        </div>
+        <div id="cueRight" class="cue" data-kind="jar">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="22" class="line" />
+            <circle cx="32" cy="32" r="7" class="dot" />
+            <g data-icon="letter"><path class="line strong" d="M12 32h40M20 25l-8 7 8 7M44 25l8 7-8 7" /></g>
+            <g data-icon="bottle"><path class="line strong" d="M32 11v42M23 44l9 9 9-9" /></g>
+            <g data-icon="jar"><path class="line strong" d="M46 20a19 19 0 1 1-13-5M33 7v9M28 12l5 5 5-5" /></g>
+            <g data-icon="capsule"><path class="line strong" d="M32 53V11M23 20l9-9 9 9" /></g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="summary" role="status" aria-live="polite">
+        <div class="sum-card" id="sumCard">
+          <div class="sum-mark">✦</div>
+          <p id="sumMain" class="sum-main"></p>
+          <p id="sumSub" class="sum-sub"></p>
+          <p class="sum-note">Tamamlayıcı odak aracıdır; tıbbi tedavi yerine geçmez.</p>
+        </div>
+      </div>
+
+      <div id="ios-haptic" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>
